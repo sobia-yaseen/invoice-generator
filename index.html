@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freelancer Invoice Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+                primary: 'var(--color-primary)',
+                'primary-dark': 'var(--color-primary-dark)',
+                'primary-light': 'var(--color-primary-light)',
+            }
+          },
+        },
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "html2canvas": "https://aistudiocdn.com/html2canvas@^1.4.1",
+    "jspdf": "https://aistudiocdn.com/jspdf@^3.0.3",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^6.25.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0"
+  }
+}
+</script>
+<style>
+  :root {
+    --color-primary-hue: 243;
+    --color-primary-saturation: 80%;
+    --color-primary-lightness: 60%;
+    
+    --color-primary: hsl(var(--color-primary-hue), var(--color-primary-saturation), var(--color-primary-lightness));
+    --color-primary-light: hsl(var(--color-primary-hue), var(--color-primary-saturation), 96%);
+    --color-primary-dark: hsl(var(--color-primary-hue), var(--color-primary-saturation), 50%);
+
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+  }
+  body {
+    background-color: var(--color-slate-50);
+  }
+  @media (max-width: 767px) {
+    .responsive-table thead {
+      display: none;
+    }
+    .responsive-table tr {
+      display: block;
+      margin-bottom: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--color-slate-200);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background-color: white;
+    }
+    .responsive-table tbody, .responsive-table td {
+        display: block;
+        width: 100%;
+    }
+    .responsive-table td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--color-slate-100);
+    }
+     .responsive-table tr:last-child {
+      margin-bottom: 0;
+    }
+    .responsive-table tr td:last-child {
+      border-bottom: 0;
+    }
+    .responsive-table td:before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: var(--color-slate-600);
+      text-align: left;
+      padding-right: 1rem;
+    }
+    .responsive-table td.actions-cell {
+        justify-content: flex-end;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    .responsive-table td.actions-cell:before {
+        content: none;
+    }
+  }
+</style>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

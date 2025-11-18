@@ -1,0 +1,5 @@
+{
+  "name": "Freelancer Invoice Generator",
+  "description": "A quick and easy way for freelancers to create, brand, and export professional invoices as PDFs. Features include custom branding, automatic calculations, and local storage persistence.",
+  "requestFramePermissions": []
+}
